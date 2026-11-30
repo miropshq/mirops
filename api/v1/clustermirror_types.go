@@ -47,10 +47,8 @@ type RefreshConfig struct {
 // ClusterMirrorSpec defines the desired state of ClusterMirror.
 //
 // A ClusterMirror is the long-lived, always-on logical mirror of the cluster: the component
-// graph and per-namespace risk, rebuilt continuously. Unlike UpgradeAnalysis it carries no
-// target version and emits no upgrade verdict — it reports the *current* operational risk so
-// other consumers (UpgradeAnalysis via mirrorRef, and later PR blast-radius / change analysis)
-// can read one live graph instead of each rebuilding its own.
+// graph and per-namespace risk, rebuilt continuously. It reports the *current* operational
+// risk; its report is what Headlamp shows and what the CLI checks a deploy against.
 type ClusterMirrorSpec struct {
 	// scope controls which namespaces are included in the mirror. Reuses the same scoping as
 	// UpgradeAnalysis. Defaults to "all" (system + application namespaces).
