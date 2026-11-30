@@ -111,9 +111,18 @@ lint-config: golangci-lint ## Verify golangci-lint linter configuration
 build: manifests generate fmt vet ## Build manager binary.
 	go build -o bin/manager cmd/main.go
 
+# make run runs the operator on your machine, against the current kubectl context. The flag and env
+# defaults point at the operator's container, so set what a host needs: a reports dir it can create
+# (bin/ is git-ignored), the namespace its Secrets and compat ConfigMap live in, and whether upgrade
+# analysis runs (off by default, as in the chart): make run UPGRADE=true.
+REPORTS_DIR ?= $(LOCALBIN)/reports
+POD_NAMESPACE ?= mirops
+UPGRADE ?= false
+
 .PHONY: run
-run: manifests generate fmt vet ## Run a controller from your host.
-	go run ./cmd/main.go
+run: manifests generate fmt vet ## Run the operator from your host against the current kubectl context.
+	mkdir -p "$(REPORTS_DIR)"
+	POD_NAMESPACE=$(POD_NAMESPACE) MIROPS_UPGRADE_ENABLED=$(UPGRADE) go run ./cmd/main.go --reports-dir="$(REPORTS_DIR)"
 
 # If you wish to build the manager image targeting other platforms you can use the --platform flag.
 # (i.e. docker build --platform linux/arm64). However, you must enable docker buildKit for it.
