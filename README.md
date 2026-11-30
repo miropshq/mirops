@@ -22,11 +22,11 @@ All three resources — `ClusterMirror`, `UpgradeAnalysis` and `RemediationPlan`
 
 ## Install
 
-The operator installs its own CRDs at startup, so a Helm install is all it takes:
+The operator installs its own CRDs at startup, so a Helm install is all it takes. Use **Helm 3.14 or newer** — Helm 4 works too; Helm 3.8 – 3.13 install the chart but lack the flag the upgrade commands below use, and Helm 3.7 or older can't download it (see [Helm version](https://docs.mirops.com/helm/deploy#helm-version)):
 
 ```sh
 helm install mirops oci://ghcr.io/miropshq/charts/mirops \
-  --namespace mirops --create-namespace --version 0.2.0
+  --namespace mirops --create-namespace --version 0.2.1
 ```
 
 The chart creates no `ClusterMirror` — you create one next. For cloud credentials, PVC reports and every value, see the [Helm charts repository](https://github.com/miropshq/helm-charts) and the [docs](https://docs.mirops.com/helm/deploy).
@@ -82,9 +82,11 @@ It reads the report, never the cluster — with the report in S3 or Azure Blob, 
 The operator always runs the ClusterMirror controller. The `UpgradeAnalysis` controller runs only when the chart enables it — while it's off, an `UpgradeAnalysis` is never processed:
 
 ```sh
-helm upgrade mirops oci://ghcr.io/miropshq/charts/mirops -n mirops --reuse-values \
-  --set upgrade.enabled=true
+helm upgrade mirops oci://ghcr.io/miropshq/charts/mirops --namespace mirops --version 0.2.1 \
+  --reset-then-reuse-values --set upgrade.enabled=true
 ```
+
+Turn it off the same way, with `--set upgrade.enabled=false`; the ClusterMirror keeps running either way. `--reset-then-reuse-values` keeps the values you set and takes everything else — the operator image included — from the chart; it needs Helm 3.14 or newer. On older Helm, see [Helm version](https://docs.mirops.com/helm/deploy#helm-version).
 
 Then create an analysis for the target version:
 
