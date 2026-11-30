@@ -166,8 +166,18 @@ Requires Go 1.24.6 or newer.
 go test ./...
 make manifests
 make lint
-make run
 ```
+
+### Run it locally
+
+`make run` runs the operator on your machine — no image to build — against the cluster your `kubectl` points at, such as minikube:
+
+```sh
+make run                  # upgrade analysis off, as in the chart
+make run UPGRADE=true     # with upgrade analysis on
+```
+
+It installs its CRDs and logs to your terminal. In another terminal, create a ClusterMirror (`spec: {}` is enough); its report lands in `bin/reports/<name>.mirops`. Change the code, stop it with Ctrl+C and run it again. It uses your own kubectl and cloud credentials — not the chart's service account, RBAC or IRSA — so check those with a Helm install.
 
 Use the project's Makefile for other generation and build targets. Keep generated CRDs and code synchronized with API type changes.
 
