@@ -16,7 +16,7 @@ The mirror is a model, not a copy: nothing runs in it. The operator rebuilds it 
 - **Risk propagation** — whatever is down, pending or lost raises the risk of everything that depends on it, and adds up per namespace.
 - **Reports** — every mirror and analysis writes `<name>.mirops` to a file, Amazon S3, Azure Blob Storage or a PVC, and the operator serves them to Headlamp.
 - **Upgrade analysis (opt-in)** — an `UpgradeAnalysis` builds the same mirror and evaluates it against a target Kubernetes version: add-on compatibility, removed APIs, drain blockers, a 0–100 readiness score and a deterministic `SAFE`, `WARNING` or `CRITICAL` verdict.
-- **Optional AI and remediation** — for upgrade analysis: AI reasoning that nudges the score, never the verdict, and `RemediationPlan` actions that run only after you approve them.
+- **Optional AI and remediation** — for upgrade analysis: AI reasoning that nudges the score, never the gate (`decision.allow`), and `RemediationPlan` actions that run only after you approve them.
 
 All three resources — `ClusterMirror`, `UpgradeAnalysis` and `RemediationPlan` — are cluster-scoped.
 
