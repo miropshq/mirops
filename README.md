@@ -22,7 +22,11 @@ All three resources — `ClusterMirror`, `UpgradeAnalysis` and `RemediationPlan`
 
 ## Install
 
-The operator installs its own CRDs at startup, so a Helm install is all it takes. Use **Helm 3.14 or newer** — Helm 4 works too; Helm 3.8 – 3.13 install the chart but lack the flag the upgrade commands below use, and Helm 3.7 or older can't download it (see [Helm version](https://docs.mirops.com/helm/deploy#helm-version)):
+The operator installs its own CRDs at startup, so a Helm install is all it takes. Use **Helm 3.14 or newer** — Helm 4 works too; Helm 3.8 – 3.13 install the chart but lack the flag the upgrade commands below use, and Helm 3.7 or older can't download it (see [Helm version](https://docs.mirops.com/helm/deploy#helm-version)).
+
+Want to see it first? [Try it locally](https://docs.mirops.com/guides/getting-started/try-it-locally) — about ten minutes on your machine with minikube, no cloud account: macOS, Linux, WSL2 and Windows.
+
+To install it:
 
 ```sh
 helm install mirops oci://ghcr.io/miropshq/charts/mirops \
