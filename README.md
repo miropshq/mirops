@@ -2,6 +2,8 @@
 
 > **See what breaks before it does.**
 
+![A deploy blocked in the impact stage: mirops scan -f k8s/ -n payments --enforce prints ✗ BLOCK deployment/reports-worker mounts pvc/payments-db-data, which is Pending — pods that mount it won't start, and exits 1](docs/images/readme-deploy-check.svg)
+
 Mirops keeps a **live mirror of your Kubernetes cluster** — every workload, Service, volume and add-on, what depends on what, and what is broken right now. When something fails you already know its blast radius, and before you change something you can check what the change would break.
 
 The mirror is a model, not a copy: nothing runs in it. The operator rebuilds it on an interval and publishes it as a report that [Headlamp](https://github.com/miropshq/mirops-headlamp-plugin) shows and the [CLI](https://github.com/miropshq/mirops-cli) checks deploys against. **Upgrade analysis** is an opt-in operation on the same model, for when a Kubernetes upgrade is coming.
