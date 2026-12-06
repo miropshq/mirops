@@ -1,14 +1,12 @@
 apiVersion: mirops.mirops.io/v1
 kind: UpgradeAnalysis
 metadata:
-  name: upgradeanalysis-sample
-  namespace: mirops
+  name: to-1-35
 spec:
-  targetVersion: "1.29"
+  targetVersion: "1.35"
   scope:
     mode: application
   source:
-    type: file
-    path: /tmp/mirops-report.json
+    type: file          # written as to-1-35.mirops
   resync:
     interval: 15m
