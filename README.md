@@ -84,7 +84,7 @@ mirops scan -f k8s/ -n payments --enforce
 
 It reads the report, never the cluster — with the report in S3 or Azure Blob, the pipeline needs no kubeconfig. A change to something that is already down is context, not a failure: the deploy may be the fix. See [Check a deploy against the mirror](https://docs.mirops.com/guides/getting-started/check-a-deploy).
 
-In GitHub Actions, [mirops-action](https://github.com/miropshq/mirops-action) does it in one step — `uses: miropshq/mirops-action@v0.1.1` — and annotates the pull request with each `✗ BLOCK`.
+In GitHub Actions, [mirops-action](https://github.com/miropshq/mirops-action) ([GitHub Marketplace](https://github.com/marketplace/actions/mirops-action)) does it in one step — `uses: miropshq/mirops-action@v0.1.2` — and annotates the pull request with each `✗ BLOCK`.
 
 ## Upgrade analysis (opt-in)
 
